@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>トミカ現行150 コレクションチェック</title>
+<meta property="og:title" content="トミカ現行150 コレクションチェック">
+<meta property="og:description" content="持ってるトミカにチェックを入れて、LINEで送り返してね🚗">
+<style>
+  :root{
+    --red:#DF0522;
+    --red-deep:#B50019;
+    --ground:#F7F4F2;
+    --card:#FFFFFF;
+    --ink:#221A1B;
+    --sub:#8A7C7E;
+    --line:#E8DFDD;
+    --gold:#F5C400;
+    --green:#06C755;
+    --owned-bg:#FDEBEE;
+    --shadow:0 1px 3px rgba(60,20,25,.08);
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --ground:#191314;
+      --card:#241C1D;
+      --ink:#F2E9E9;
+      --sub:#A18F91;
+      --line:#3A2F30;
+      --owned-bg:#3A1218;
+      --shadow:0 1px 3px rgba(0,0,0,.4);
+    }
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0}
+  body{
+    background:var(--ground);
+    color:var(--ink);
+    font-family:"Hiragino Sans","Hiragino Kaku Gothic ProN","Yu Gothic",system-ui,sans-serif;
+    -webkit-font-smoothing:antialiased;
+    padding-bottom:96px;
+  }
+  header{
+    position:sticky;top:0;z-index:10;
+    background:var(--red);
+    color:#fff;
+    box-shadow:0 2px 8px rgba(120,0,15,.25);
+  }
+  .head-inner{max-width:760px;margin:0 auto;padding:14px 16px 12px}
+  h1{
+    margin:0;font-size:clamp(19px,4.5vw,24px);
+    font-weight:800;font-style:italic;letter-spacing:.04em;
+    text-wrap:balance;
+  }
+  h1 small{
+    font-style:normal;font-weight:600;font-size:.58em;
+    letter-spacing:.12em;opacity:.85;margin-left:.6em;
+  }
+  .progress-row{display:flex;align-items:center;gap:12px;margin-top:10px}
+  .count{font-weight:800;font-size:15px;font-variant-numeric:tabular-nums;white-space:nowrap}
+  .count b{font-size:1.35em}
+  .bar{flex:1;height:10px;border-radius:5px;background:rgba(255,255,255,.28);overflow:hidden}
+  .bar > div{height:100%;width:0%;background:var(--gold);border-radius:5px;transition:width .3s ease}
+  .notice{
+    max-width:760px;margin:12px auto 0;padding:10px 14px;
+    margin-left:16px;margin-right:16px;
+    background:var(--card);border:1.5px solid var(--gold);
+    border-radius:10px;font-size:13px;line-height:1.6;
+    box-shadow:var(--shadow);
+  }
+  @media (min-width:792px){.notice{margin-left:auto;margin-right:auto}}
+  .notice b{color:var(--red)}
+  .toolbar{
+    max-width:760px;margin:0 auto;padding:12px 16px 4px;
+    display:flex;flex-wrap:wrap;gap:8px;align-items:center;
+  }
+  .seg{display:flex;border:1.5px solid var(--line);border-radius:999px;overflow:hidden;background:var(--card)}
+  .seg button{
+    appearance:none;border:0;background:transparent;color:var(--sub);
+    font:inherit;font-size:13px;font-weight:700;padding:7px 14px;cursor:pointer;
+  }
+  .seg button.on{background:var(--red);color:#fff}
+  .seg button:focus-visible,#q:focus-visible,.row:focus-visible,.share-btn:focus-visible{
+    outline:2px solid var(--gold);outline-offset:2px;
+  }
+  #q{
+    flex:1;min-width:140px;border:1.5px solid var(--line);border-radius:999px;
+    background:var(--card);color:var(--ink);font:inherit;font-size:14px;padding:7px 14px;
+  }
+  #q::placeholder{color:var(--sub)}
+  main{max-width:760px;margin:0 auto;padding:4px 16px}
+  .sec-head{display:flex;align-items:baseline;gap:10px;margin:22px 2px 10px}
+  .sec-head h2{margin:0;font-size:15px;font-weight:800;letter-spacing:.02em}
+  .sec-head .tag{
+    font-size:11px;font-weight:700;letter-spacing:.08em;color:var(--red);
+    border:1.5px solid var(--red);border-radius:4px;padding:2px 7px;
+  }
+  .sec-head .sec-count{margin-left:auto;font-size:12.5px;color:var(--sub);font-variant-numeric:tabular-nums}
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:8px}
+  @media (max-width:400px){.grid{grid-template-columns:1fr}}
+  .row{
+    display:flex;align-items:center;gap:0;
+    appearance:none;font:inherit;text-align:left;padding:0;color:inherit;
+    background:var(--card);border:1px solid var(--line);border-radius:8px;
+    box-shadow:var(--shadow);overflow:hidden;cursor:pointer;user-select:none;
+    -webkit-tap-highlight-color:transparent;transition:background .15s;
+  }
+  .plate{
+    flex:0 0 46px;align-self:stretch;
+    display:flex;align-items:center;justify-content:center;
+    background:var(--red);color:#fff;
+    font-weight:800;font-size:15px;font-style:italic;
+    font-variant-numeric:tabular-nums;
+  }
+  .name{flex:1;padding:11px 12px;font-size:13.5px;font-weight:600;line-height:1.4}
+  .check{
+    flex:0 0 auto;margin:0 12px;width:26px;height:26px;
+    border:2px solid var(--line);border-radius:50%;
+    display:flex;align-items:center;justify-content:center;
+    color:transparent;transition:all .15s;
+  }
+  .check svg{width:15px;height:15px}
+  .row.owned{background:var(--owned-bg);border-color:var(--red)}
+  .row.owned .check{background:var(--red);border-color:var(--red);color:#fff}
+  .row.owned .name{color:var(--red-deep)}
+  @media (prefers-color-scheme: dark){.row.owned .name{color:#FF9AA8}}
+  .empty{text-align:center;color:var(--sub);padding:48px 0;font-size:14px}
+  footer{
+    max-width:760px;margin:28px auto 0;padding:0 16px;
+    font-size:11.5px;color:var(--sub);line-height:1.7;
+  }
+  /* share dock */
+  .dock{
+    position:fixed;left:0;right:0;bottom:0;z-index:20;
+    background:var(--card);border-top:1.5px solid var(--line);
+    box-shadow:0 -4px 16px rgba(60,20,25,.12);
+  }
+  .dock-inner{
+    max-width:760px;margin:0 auto;padding:10px 16px;
+    padding-bottom:calc(10px + env(safe-area-inset-bottom));
+    display:flex;gap:8px;
+  }
+  .share-btn{
+    appearance:none;border:0;cursor:pointer;
+    font:inherit;font-weight:800;font-size:14.5px;
+    border-radius:999px;padding:12px 16px;
+    display:flex;align-items:center;justify-content:center;gap:6px;
+  }
+  .share-line{flex:1;background:var(--green);color:#fff}
+  .share-copy{flex:0 0 auto;background:transparent;border:1.5px solid var(--line);color:var(--ink)}
+  .toast{
+    position:fixed;left:50%;bottom:88px;transform:translateX(-50%);
+    background:var(--ink);color:var(--ground);
+    font-size:13px;font-weight:700;
+    padding:10px 18px;border-radius:999px;
+    opacity:0;pointer-events:none;transition:opacity .25s;z-index:30;
+    white-space:nowrap;
+  }
+  .toast.show{opacity:1}
+  @media (prefers-reduced-motion: reduce){*{transition:none !important}}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="head-inner">
+    <h1>トミカ 現行150 <small>COLLECTION CHECK 2026.07</small></h1>
+    <div class="progress-row">
+      <span class="count"><b id="owned-n">0</b> / 150 台</span>
+      <div class="bar"><div id="bar-fill"></div></div>
+      <span class="count" id="pct">0%</span>
+    </div>
+  </div>
+</header>
+
+<div class="notice" id="notice">
+  <b>使い方：</b>持っているトミカをタップしてチェック → 最後に下の<b>「LINEで送る」</b>を押すと、チェック内容が入ったリンクを返信できます。
+</div>
+
+<div class="toolbar">
+  <div class="seg" role="group" aria-label="表示切替">
+    <button class="on" data-f="all">すべて</button>
+    <button data-f="owned">持ってる</button>
+    <button data-f="need">まだ</button>
+  </div>
+  <input id="q" type="search" placeholder="車名で検索（例：ジムニー）" aria-label="車名で検索">
+</div>
+
+<main>
+  <div class="sec-head">
+    <span class="tag">REGULAR</span><h2>レギュラー No.1–120</h2>
+    <span class="sec-count" id="c-reg"></span>
+  </div>
+  <div class="grid" id="g-reg"></div>
+
+  <div class="sec-head">
+    <span class="tag">LONG</span><h2>ロングタイプ No.121–150</h2>
+    <span class="sec-count" id="c-long"></span>
+  </div>
+  <div class="grid" id="g-long"></div>
+
+  <div class="empty" id="empty" hidden>該当するトミカがありません</div>
+</main>
+
+<footer>
+  タカラトミー公式サイトの現行ラインナップ（2026年7月時点）全150台。レギュラー各594円・ロングタイプ各1,100円（税込希望小売価格）。チェックはこの端末に自動保存され、「LINEで送る」でチェック内容入りのリンクを相手に渡せます。
+</footer>
+
+<div class="dock">
+  <div class="dock-inner">
+    <button class="share-btn share-line" id="btn-line">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2C6.48 2 2 5.64 2 10.13c0 4.03 3.57 7.4 8.4 8.04.33.07.77.22.89.5.1.26.07.66.03.92l-.14.86c-.04.26-.2 1.01.89.55 1.09-.46 5.87-3.46 8.01-5.92C21.66 13.4 22 11.83 22 10.13 22 5.64 17.52 2 12 2z"/></svg>
+      チェック内容をLINEで送る
+    </button>
+    <button class="share-btn share-copy" id="btn-copy">リンクをコピー</button>
+  </div>
+</div>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+const CARS=[
+[1,"日産 スカイライン GT-R (BNR34) パトロールカー"],[2,"スバル WRX S4 覆面パトロールカー"],[3,"動物運搬車"],[4,"Honda VFR 白バイ"],[5,"トヨタ ダイナ レッカー車"],[6,"マツダ CX-60"],[7,"メルセデス-AMG GT R"],[8,"フェラーリ プロサングエ"],[9,"コマツ 油圧ショベル PC200-10型"],[10,"ホンダ プレリュード"],
+[11,"ランボルギーニ ウラカン STO"],[12,"トヨタ アルファード"],[13,"日産 フェアレディZ NISMO GT500"],[14,"スズキ ジムニー"],[15,"ハマー H2"],[16,"日本交通 タクシー"],[17,"トヨタ ランドクルーザー 250"],[18,"日産 NV350キャラバン 救急車"],[19,"ホンダ Super-ONE"],[20,"いすゞ エルガ 都営バス"],
+[21,"日産 リーフ"],[22,"GR スープラ GT4 EVO"],[23,"日産 NISSAN GT-R"],[24,"キャンピングカー"],[25,"日立建機 ローディングショベル EX8000-7"],[26,"スズキ スペーシア ギア"],[27,"スバル サンバー ケーキカー"],[28,"テスラ モデル Y"],[29,"トーマスランドエクスプレス"],[30,"三菱 トライトン"],
+[31,"UDトラックス クオン"],[32,"堺市消防局 特別高度救助工作車"],[33,"日産 スカイライン パトロールカー"],[34,"いすゞ エルフ"],[35,"メルセデスベンツ Gクラス"],[36,"ホンダ アコード"],[37,"ブガッティ シロン ピュアスポーツ"],[38,"トヨタ ランドクルーザー"],[39,"凍結防止剤散布車 NWS60BC5"],[40,"ミスタードーナツ 移動販売車"],
+[41,"モリタ CD-I型 ポンプ消防車"],[42,"はとバス"],[43,"ランボルギーニ テメラリオ"],[44,"ホンダ フリード"],[45,"トヨタ ダイナ 清掃車"],[46,"フェラーリ デイトナ SP3"],[47,"日産 ノート オーラ"],[48,"ヤマト運輸 EV集配トラック"],[49,"トヨタ コースター ようちえんバス"],[50,"三菱 デリカD:5 消防指揮車"],
+[51,"トヨタ クラウン コンフォート タクシー"],[52,"ミニクーパー SE カントリーマン All4"],[53,"UDトラックス クオン ミキサー車"],[54,"トヨタ タウンエース ハンバーガーカー"],[55,"いすゞ ギガ フライドポテトカー"],[56,"コマツ ブルドーザ D155AX-6"],[57,"化石運搬車"],[58,"グリコワゴン"],[59,"スバル レヴォーグ"],[60,"日産 NISSAN GT-R NISMO"],
+[61,"日産 フェアレディZ NISMO パトロールカー"],[62,"トヨタ クラウン セダン"],[63,"前田製作所 かにクレーン"],[64,"ホンダ CB1000F"],[65,"日立建機 双腕作業機 アスタコ"],[66,"広島電鉄 650形"],[67,"トヨタ ハイラックス"],[68,"郵便車"],[69,"水族館トラック"],[70,"ランボルギーニ アヴェンタドール SVJ"],
+[71,"日立建機 ホイールローダ ZW220"],[72,"ジープ ラングラー"],[73,"コベルコ ラフテレーンクレーン パンサーX 250"],[74,"ランボルギーニ カウンタック LPI 800-4"],[75,"ホンダ NSX パトロールカー"],[76,"ダイハツ ハイゼット JAF ロードサービスカー"],[77,"日立建機 マカダムローラ ZC125M-5"],[78,"ホンダ シビック TYPE R"],[79,"トヨタ ハイメディック救急車"],[80,"プロパンガス配送車"],
+[81,"ダイハツ ロッキー パトロールカー"],[82,"道路保安用品運搬トラック"],[83,"ヤンマー トラクター YT5113"],[84,"カルピス ボトルカー"],[85,"三菱ふそう スーパーグレート"],[86,"ダイハツ ムーヴ キャンバス"],[87,"散水車"],[88,"日産 フェアレディZ NISMO"],[89,"トヨタ GR ヤリス"],[90,"UDトラックス クオン エネオス タンクローリー"],
+[91,"フォード マスタング エコブースト ファストバック"],[92,"トヨタ クラウン アスリート"],[93,"マツダ CX-5 道路パトロールカー"],[94,"光岡 M55"],[95,"ロンドンバス"],[96,"自衛隊 高機動車"],[97,"ドクターヘリ"],[98,"テスラ モデル 3"],[99,"スズキ ジムニー 多目的災害対策車"],[100,"レクサス IS 350 F SPORT"],
+[101,"いすゞ ギガ ダンプカー"],[102,"DHL 配送車"],[103,"日立建機 リジッドダンプトラック EH3500AC-3"],[104,"BK117 D-2 ヘリコプター"],[105,"日産 GT-R パトロールカー"],[106,"西濃運輸 カンガルー便トラック"],[107,"ランボルギーニ レヴエルト"],[108,"日野はしご付消防車（モリタ・スーパージャイロラダー）"],[109,"ホンダ ヴェゼル"],[110,"トヨタ クラウン パトロールカー"],
+[111,"トヨタL&F ジェネオ"],[112,"日野ポンチョ"],[113,"トヨタ ハイエース"],[114,"ホンダ N-BOX"],[115,"トヨタ センチュリー"],[116,"スーパーアンビュランス"],[117,"スズキ スーパーキャリイ"],[118,"ランボルギーニ ヴェネーノ"],[119,"モリタ 13mブーム付多目的消防ポンプ自動車 MVF"],[120,"ホンダ シビック TYPE R レースコントロールカー"],
+[121,"市原市消防局 スクラムフォース"],[122,"三菱ふそう スーパーグレート H5系新幹線はやぶさ 輸送車"],[123,"ガリガリ君フルトレーラー"],[124,"京阪電車きかんしゃトーマス号2020"],[125,"いすゞ ギガ 木材運搬車"],[126,"きかんしゃトーマス"],[127,"三菱ふそう スーパーグレート コンクリートポンプ車"],[128,"那覇市消防局 ハイパーミストブロアー車"],[129,"いすゞ エルガ 大阪シティバス"],[130,"コベルコ建機 超大型ビル解体専用機 SK3500D"],
+[131,"三菱ふそう スーパーグレート キャリアカー"],[132,"モリタ 小型オフロード消防車 レッドレディバグ & 搬送車"],[133,"コベルコ オールテレーンクレーン KMG5220"],[134,"メルセデスベンツ シターロ 京成 連節バス"],[135,"NX 日本通運 ウイングトレーラ"],[136,"UDトラックス クオン タンクローリー"],[137,"海上保安庁 スーパーピューマ H225"],[138,"ホンダジェット エリート II"],[139,"家畜運搬車"],[140,"海上保安庁 巡視船 あきつしま PLH32"],
+[141,"自衛隊 重装輪回収車"],[142,"スバル サンバー キッチントレーラー"],[143,"日立建機 油圧ショベル ZX210-7 SLF と重機搬送車"],[144,"スーパーアンビュランス"],[145,"名古屋市消防局 30m級先端屈折式はしご車"],[146,"ホットドッグカー"],[147,"UDトラックス クオン トレーラーダンプ"],[148,"ハマー H2 リムジン"],[149,"HRC モーターホーム"],[150,"江ノ電300形"]
+];
+
+const KEY="tomica-owned-2026";
+let owned=new Set();
+let filter="all", query="";
+
+/* ---- state <-> URL ---- */
+function encodeState(set){
+  const bytes=new Uint8Array(19);
+  set.forEach(no=>{const i=no-1;bytes[i>>3]|=1<<(i&7);});
+  let bin="";bytes.forEach(b=>bin+=String.fromCharCode(b));
+  return btoa(bin).replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,"");
+}
+function decodeState(s){
+  try{
+    const bin=atob(s.replace(/-/g,"+").replace(/_/g,"/"));
+    const set=new Set();
+    for(let i=0;i<150;i++){
+      const c=bin.charCodeAt(i>>3);
+      if(c&(1<<(i&7))) set.add(i+1);
+    }
+    return set;
+  }catch(e){return null}
+}
+
+/* ---- load: URL state wins, else localStorage ---- */
+let loadedFromLink=false;
+const hashMatch=location.hash.match(/s=([A-Za-z0-9_-]+)/);
+if(hashMatch){
+  const s=decodeState(hashMatch[1]);
+  if(s){owned=s;loadedFromLink=true;}
+}
+if(!loadedFromLink){
+  try{owned=new Set(JSON.parse(localStorage.getItem(KEY)||"[]"))}catch(e){}
+}
+
+function persist(){
+  localStorage.setItem(KEY,JSON.stringify([...owned]));
+  const h="#s="+encodeState(owned);
+  history.replaceState(null,"",owned.size?h:location.pathname);
+}
+
+/* ---- build rows ---- */
+const CHECK_SVG='<svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M2.5 8.5l3.5 3.5 7-8" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+const gReg=document.getElementById("g-reg");
+const gLong=document.getElementById("g-long");
+const rows={};
+
+CARS.forEach(([no,name])=>{
+  const row=document.createElement("button");
+  row.type="button";
+  row.className="row";
+  row.setAttribute("role","checkbox");
+  row.setAttribute("aria-checked","false");
+  row.setAttribute("aria-label","No."+no+" "+name);
+  row.innerHTML='<span class="plate">'+no+'</span><span class="name">'+name+'</span><span class="check">'+CHECK_SVG+'</span>';
+  row.addEventListener("click",()=>{
+    if(owned.has(no)) owned.delete(no); else owned.add(no);
+    persist();paint();
+  });
+  rows[no]=row;
+  (no<=120?gReg:gLong).appendChild(row);
+});
+
+document.querySelectorAll(".seg button").forEach(b=>{
+  b.addEventListener("click",()=>{
+    document.querySelectorAll(".seg button").forEach(x=>x.classList.remove("on"));
+    b.classList.add("on");filter=b.dataset.f;paint();
+  });
+});
+document.getElementById("q").addEventListener("input",e=>{
+  query=e.target.value.trim().toLowerCase();paint();
+});
+
+/* ---- share ---- */
+function shareUrl(){
+  const base=location.origin+location.pathname;
+  return owned.size?base+"#s="+encodeState(owned):base;
+}
+function toast(msg){
+  const t=document.getElementById("toast");
+  t.textContent=msg;t.classList.add("show");
+  clearTimeout(t._tm);t._tm=setTimeout(()=>t.classList.remove("show"),2200);
+}
+document.getElementById("btn-line").addEventListener("click",()=>{
+  const text="トミカ現行150チェックリスト🚗 いま "+owned.size+"/150台チェック済み！\n"+shareUrl();
+  location.href="https://line.me/R/share?text="+encodeURIComponent(text);
+});
+document.getElementById("btn-copy").addEventListener("click",async()=>{
+  try{
+    await navigator.clipboard.writeText(shareUrl());
+    toast("チェック内容入りのリンクをコピーしました");
+  }catch(e){
+    prompt("このリンクをコピーしてください",shareUrl());
+  }
+});
+
+/* ---- paint ---- */
+function paint(){
+  let visReg=0,visLong=0;
+  CARS.forEach(([no,name])=>{
+    const has=owned.has(no);
+    const row=rows[no];
+    row.classList.toggle("owned",has);
+    row.setAttribute("aria-checked",has?"true":"false");
+    const passFilter=filter==="all"||(filter==="owned"&&has)||(filter==="need"&&!has);
+    const passQuery=!query||name.toLowerCase().includes(query)||String(no)===query;
+    const show=passFilter&&passQuery;
+    row.style.display=show?"":"none";
+    if(show){if(no<=120)visReg++;else visLong++;}
+  });
+  const n=owned.size;
+  document.getElementById("owned-n").textContent=n;
+  document.getElementById("pct").textContent=Math.round(n/150*100)+"%";
+  document.getElementById("bar-fill").style.width=(n/150*100)+"%";
+  const oReg=[...owned].filter(x=>x<=120).length;
+  const oLong=[...owned].filter(x=>x>120).length;
+  document.getElementById("c-reg").textContent=oReg+" / 120";
+  document.getElementById("c-long").textContent=oLong+" / 30";
+  document.querySelectorAll(".sec-head")[0].style.display=visReg?"":"none";
+  gReg.style.display=visReg?"":"none";
+  document.querySelectorAll(".sec-head")[1].style.display=visLong?"":"none";
+  gLong.style.display=visLong?"":"none";
+  document.getElementById("empty").hidden=(visReg+visLong)>0;
+}
+if(loadedFromLink){
+  persist();
+  toast("共有されたチェック（"+owned.size+"台）を読み込みました");
+}
+paint();
+</script>
+</body>
+</html>
